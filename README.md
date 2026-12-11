@@ -1,25 +1,164 @@
- Dashboard de Decisión: Cambio Preventivo de Herramienta
+# 📊 Dashboard de Decisión: Cambio Preventivo de Herramienta
 
-Dashboard interactivo de una página desarrollado en Streamlit para apoyar la decisión operativa: ¿cuándo y en qué componente detener la línea de producción para cambiar la herramienta de corte?
+<p align="center">
+  <strong>🛠️ Sistema de análisis predictivo para mantenimiento preventivo en líneas de producción</strong>
+</p>
 
-Integra dos gráficas sobre los datos del simulador del proyecto:
-1. `st.bar_chart` (Streamlit): muestra qué componentes concentran mayor tasa de defectos por deriva de herramienta frente a otras causas.
-2. `px.histogram` (Plotly Express): muestra la distribución de piezas defectuosas según el desgaste acumulado (`piezas_en_herramienta`) respecto al umbral preventivo de cambio.
+<p align="center">
+  Dashboard interactivo desarrollado con <strong>Python y Streamlit</strong> para apoyar la toma de decisiones operativas mediante el análisis de defectos y desgaste acumulado de herramientas de corte.
+</p>
 
- Dependencias
+<p align="center">
+  <img src="img/dashboard.png" width="100%" alt="Vista general del Dashboard">
+</p>
 
-- `streamlit`
-- `plotly`
-- `pandas`
-- `numpy`
+---
 
- Instalación
+## 🎯 Objetivo del proyecto
+
+Desarrollar una herramienta de análisis que permita responder dos preguntas fundamentales:
+
+- **¿Dónde intervenir?** Identificar qué componente de la línea de producción presenta mayor concentración de defectos por deriva de herramienta.
+- **¿Cuándo intervenir?** Determinar en qué momento conviene detener la producción para realizar un cambio preventivo de herramienta de corte.
+
+El dashboard utiliza datos sintéticos generados por el simulador de producción del proyecto y presenta indicadores que facilitan la interpretación de los resultados.
+
+## 📈 Características principales
+
+| Funcionalidad | Descripción |
+|---|---|
+| 🎛️ Parámetros interactivos | Configuración de ensambles, semilla y umbral preventivo. |
+| 🔍 Filtros dinámicos | Selección de componentes y turnos de producción. |
+| 📊 Indicadores KPI | Evaluación de piezas, defectos y oportunidades de prevención. |
+| 📉 Análisis por componente | Comparación de defectos por deriva y otras causas. |
+| 📈 Análisis de desgaste | Distribución de defectos según la vida útil de la herramienta. |
+| 🎯 Recomendación operativa | Identificación del momento sugerido para cambiar la herramienta. |
+
+## 📊 Resultados de la simulación
+
+La configuración base utiliza **600 ensambles**, equivalentes a **4,200 piezas evaluadas**, con una semilla de simulación de `42` y un umbral preventivo de `210 piezas`.
+
+### Indicadores principales
+
+| Indicador | Resultado |
+|---|---:|
+| 🔩 Piezas evaluadas | 4,200 |
+| ❌ Piezas defectuosas (NOK) | 153 |
+| 📉 Tasa de defectos | 3.64% |
+| ⚠️ Defectos por deriva | 133 |
+| 📊 Deriva sobre el total de NOK | 86.9% |
+| ✅ Defectos evitables | 117 |
+| 🎯 Porcentaje de defectos evitables | 76.5% |
+
+### 🚨 Recomendación operativa
+
+**Cambiar la herramienta al alcanzar 210 piezas procesadas.**
+
+La estación identificada como prioritaria es:
+
+- **BR1 · Brazo 1:** 6.50% de defectos totales.
+- **PLM · Pluma:** 5.67% de defectos totales.
+- **BAS · Base:** 4.00% de defectos totales.
+
+---
+
+## 📸 Visualización del dashboard
+
+### 🖥️ 1. Vista general del dashboard
+
+<p align="center">
+  <img src="img/dashboard.png" width="100%" alt="Vista general del dashboard">
+</p>
+
+La interfaz concentra toda la información en una sola página e integra los siguientes elementos:
+
+- **🎛️ Barra lateral – Parámetros de análisis:** permite configurar los 600 ensambles simulados, el umbral preventivo de 210 piezas, la semilla 42 y los filtros por componentes (`BAS`, `BR1`, `CCH`, `CIL`, `EST`, `PLM`, `TNS`) y turnos (`T1`, `T2`, `T3`).
+- **📊 Indicadores KPI:** presenta el total de piezas evaluadas, piezas defectuosas, defectos por deriva y defectos potencialmente evitables.
+- **🎯 Recomendación operativa:** muestra automáticamente la sugerencia de cambio preventivo mediante la función `evaluar_decision_global`.
+- **📈 Visualizaciones:** integra dos gráficas para analizar dónde y cuándo realizar la intervención.
+
+### 📊 2. Gráfica 1 — ¿Dónde intervenir? Defectos por componente
+
+<p align="center">
+  <img src="img/grafica1.png" width="90%" alt="Gráfica de defectos por componente">
+</p>
+
+**Tecnología:** `st.bar_chart` – Streamlit.
+
+Esta gráfica compara el porcentaje de piezas defectuosas de los siete componentes de la línea de producción.
+
+Se presentan dos categorías:
+
+- 🔴 **Deriva de herramienta (%):** defectos asociados al desgaste acumulado de la herramienta.
+- 🟡 **Otras causas (%):** defectos ocasionados por factores diferentes a la deriva.
+
+**Interpretación:**
+
+Los resultados permiten identificar que `BR1 · Brazo 1`, `PLM · Pluma` y `BAS · Base` concentran las tasas de defectos más elevadas.
+
+La deriva de herramienta representa la causa dominante, por lo que estas estaciones requieren especial atención durante la planificación del mantenimiento preventivo.
+
+### 📈 3. Gráfica 2 — ¿Cuándo detener la línea? Defectos según desgaste
+
+<p align="center">
+  <img src="img/grafica2.png" width="90%" alt="Histograma de defectos según desgaste acumulado">
+</p>
+
+**Tecnología:** `px.histogram` – Plotly Express.
+
+Esta visualización analiza la distribución de piezas defectuosas en función del desgaste acumulado de la herramienta, utilizando la variable `piezas_en_herramienta`.
+
+Se diferencian tres causas:
+
+- 🔵 Error de medición.
+- 🟠 Variación de proceso.
+- 🔴 Deriva de herramienta.
+
+También incorpora una línea vertical punteada que representa el umbral preventivo propuesto de `210 piezas`.
+
+**Interpretación:**
+
+Se observa que los defectos asociados a la deriva de herramienta aumentan considerablemente a partir de aproximadamente 180–210 piezas y se concentran en el tramo final de la vida útil de la herramienta, antes de alcanzar las 300 piezas.
+
+Esto permite establecer un punto de intervención preventiva antes de que el desgaste genere una mayor cantidad de piezas defectuosas.
+
+---
+
+## 🧰 Tecnologías utilizadas
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white">
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white">
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white">
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white">
+</p>
+
+| Tecnología | Aplicación |
+|---|---|
+| 🐍 Python | Lenguaje principal de desarrollo. |
+| 🎈 Streamlit | Interfaz interactiva y dashboard. |
+| 📊 Plotly Express | Visualización del histograma de desgaste. |
+| 🐼 Pandas | Manipulación y análisis de datos. |
+| 🔢 NumPy | Operaciones numéricas y simulación. |
+
+## ⚙️ Instalación y configuración
+
+### 1. Requisitos
+
+- Python instalado.
+- Git instalado.
+- Acceso al repositorio del proyecto.
+
+### 2. Instalar dependencias
+
+Ejecutar el siguiente comando en la terminal:
 
 ```bash
 pip install streamlit plotly pandas numpy
 ```
 
- Ejecución del dashboard
+### 3. Ejecutar el dashboard
 
 Desde la carpeta raíz del repositorio:
 
@@ -27,49 +166,120 @@ Desde la carpeta raíz del repositorio:
 streamlit run dashboard.py
 ```
 
-Si `streamlit` no se encuentra en tu `PATH`, ejecútalo como módulo de Python:
+Si Streamlit no se encuentra en el `PATH`, ejecutar:
 
 ```bash
 python -m streamlit run dashboard.py
 ```
 
- Visualización y explicación de las imágenes
+La aplicación se abrirá en el navegador, normalmente en:
 
- Vista general del dashboard
+```text
+http://localhost:8501
+```
 
-![Vista general del dashboard](img/dashboard.png)
+---
 
-Muestra la aplicación completa en una sola página:
-- Barra lateral (`Parámetros de análisis`): controles interactivos para definir los ensambles simulados (`600`), el umbral preventivo de cambio (`210` piezas), la semilla (`42`) y los filtros por componentes (`BAS`, `BR1`, `CCH`, `CIL`, `EST`, `PLM`, `TNS`) y turnos (`T1`, `T2`, `T3`).
-- Indicadores principales (KPIs): resumen de `4,200` piezas evaluadas, `153` piezas defectuosas (`3.64%` del total), `133` defectos por deriva (`86.9%` de los NOK) y `117` defectos evitables al cortar en `210` piezas (`76.5%` de los defectos).
-- Recomendación operativa: banner con la acción sugerida (`CAMBIAR HERRAMIENTA en 210 piezas`) y la prioridad principal en `BR1 · Brazo 1`, integrando las dos gráficas en columnas paralelas.
+## 📁 Estructura del proyecto
 
- Gráfica 1 — ¿Dónde intervenir? Defectos por componente (`st.bar_chart`)
+```text
+PROYECTO/
+│
+├── 📄 README.md
+├── 📊 dashboard.py
+├── 📁 img/
+│   ├── dashboard.png
+│   ├── grafica1.png
+│   └── grafica2.png
+│
+├── 📁 app/
+│   └── app/
+│       ├── 📁 simulador/
+│       │   ├── generador.py
+│       │   └── config.py
+│       │
+│       └── 📁 config/
+│           ├── proceso.json
+│           └── catalogo_cotas.csv
+│
+└── 📄 .gitignore
+```
 
-![Gráfica 1: Defectos por componente con st.bar_chart](img/grafica1.png)
+---
 
-Generada con la función nativa `st.bar_chart` de Streamlit, responde en qué estaciones/componentes conviene priorizar el cambio de herramienta. Compara el porcentaje de piezas defectuosas de los 7 componentes apilando `Deriva de herramienta (%)` (rojo) y `Otras causas (%)` (amarillo). Permite identificar que `BR1 · Brazo 1`, `PLM · Pluma` y `BAS · Base` presentan las tasas de defecto más altas y que la deriva de herramienta es la causa dominante.
+## 🧪 Registro técnico del proyecto
 
- Gráfica 2 — ¿Cuándo detener la línea? Defectos según desgaste (`px.histogram`)
+### 📅 Información general
 
-![Gráfica 2: Defectos según desgaste con px.histogram](img/grafica2.png)
+| Campo | Información |
+|---|---|
+| Fecha | 10 de diciembre de 2026 |
+| Proyecto | Cambio Preventivo de Herramienta |
+| Línea de producción | `ENSAMBLE-BRAZO` |
+| Tipo de datos | Sintéticos generados localmente |
+| Ensambles simulados | 600 |
+| Piezas evaluadas | 4,200 |
+| Vida nominal de herramienta | 300 piezas |
+| Umbral preventivo | 210 piezas |
+| Semilla | 42 |
 
-Generada con la API `px.histogram` de Plotly Express, responde en qué punto de desgaste acumulado (`piezas_en_herramienta`) debe detenerse la línea. Muestra la frecuencia de piezas defectuosas por tramo de vida útil de la herramienta diferenciada por causa (`Error de medición`, `Variación de proceso` y `Deriva de herramienta`), junto con una línea vertical punteada en el umbral propuesto (`210 pzs`). Se aprecia que los defectos por deriva crecen rápidamente a partir de las ~`180`–`210` piezas y se concentran en el tramo final previo a las `300` piezas.
+### 📂 Origen de los datos
 
-## 📝 Registro del proyecto
+Los datos utilizados provienen del simulador de producción integrado en el proyecto:
 
-- 📅 **Fecha:** 10 de diciembre de 2026
-- 📊 **Origen de los datos:** Datos sintéticos generados localmente mediante el simulador de producción del proyecto ([generador.py](app/app/simulador/generador.py) y [config.py](app/app/simulador/config.py)), configurado para la línea `ENSAMBLE-BRAZO` ([proceso.json](app/app/config/proceso.json)) y el catálogo de 7 componentes (`BAS`, `BR1`, `CIL`, `CCH`, `EST`, `PLM`, `TNS`) con 82 cotas dimensionales ([catalogo_cotas.csv](app/app/config/catalogo_cotas.csv)). La simulación base utiliza una vida nominal de herramienta de `300` piezas, `600` ensambles (`4,200` piezas) y semilla `42`.
-- 🛠️ **Qué se construyó:**
-  - Dashboard interactivo de una sola página en Streamlit ([dashboard.py](dashboard.py)) para apoyar la decisión operativa de cambio preventivo de herramienta.
-  - 🎛️ Barra lateral de parámetros (`Ensambles simulados`, `Umbral propuesto de cambio`, `Semilla de simulación`, filtro por `Componentes` y `Turnos`).
-  - 📈 Tablero de 4 KPIs (`Piezas evaluadas`, `Piezas defectuosas (NOK)`, `Defectos por deriva` y `NOK evitables`) junto con un banner automático de recomendación operativa (`evaluar_decision_global`).
-  - 📉 Dos visualizaciones integradas: gráfica apilada de defectos por componente con `st.bar_chart` y histograma de desgaste acumulado (`piezas_en_herramienta`) con `px.histogram` de Plotly Express y línea de corte en el umbral preventivo (capturas en [dashboard.png](img/dashboard.png), [grafica1.png](img/grafica1.png) y [grafica2.png](img/grafica2.png)).
-  - 📁 Integración completa de la carpeta [app/](app/) dentro del repositorio principal, protegiendo archivos sensibles y temporales mediante [.gitignore](.gitignore).
-- ✅ **Qué se comprobó:**
-  - ⚙️ Compilación sin errores de [dashboard.py](dashboard.py) (`py_compile`) y ejecución directa de [generador.py](app/app/simulador/generador.py) con los parámetros por defecto (`conjuntos=600`, `semilla=42`, `umbral=210`).
-  - 🔢 Conteo verificado sobre `4,200` piezas simuladas: `153` piezas defectuosas (`3.64%`), de las cuales `133` (`86.9%` de los NOK) se deben a `deriva_herramienta` y `117` (`76.5%` del total de defectos) ocurren con desgaste `>= 210` piezas.
-  - 🎯 Priorización por estación: `BR1 · Brazo 1` concentra la mayor tasa de defectos (`6.50%` total; `5.83%` por deriva), seguida de `PLM · Pluma` (`5.67%`) y `BAS · Base` (`4.00%`).
-  - 🚀 Subida exitosa del proyecto completo (incluyendo [app/](app/)) a la rama `main` del repositorio remoto en GitHub sin exponer archivos `.env` ni `__pycache__/`.
+- `app/app/simulador/generador.py`: generación de datos sintéticos.
+- `app/app/simulador/config.py`: configuración del simulador.
+- `app/app/config/proceso.json`: configuración de la línea `ENSAMBLE-BRAZO`.
+- `app/app/config/catalogo_cotas.csv`: catálogo de siete componentes con 82 cotas dimensionales.
 
+### 🛠️ Desarrollo realizado
 
+- Desarrollo del dashboard interactivo de una sola página mediante Streamlit (`dashboard.py`).
+- Implementación de controles interactivos para ensambles, umbral preventivo, semilla y filtros.
+- Construcción de cuatro indicadores KPI.
+- Implementación de la función `evaluar_decision_global` para generar recomendaciones operativas.
+- Desarrollo de una gráfica de defectos por componente utilizando `st.bar_chart`.
+- Implementación de un histograma de desgaste acumulado mediante `px.histogram`.
+- Integración de las capturas y documentación técnica del proyecto.
+- Integración de la carpeta `app/` en el repositorio principal.
+- Protección de archivos sensibles y temporales mediante `.gitignore`.
+
+### ✅ Validaciones realizadas
+
+| Prueba | Resultado |
+|---|---|
+| Compilación de `dashboard.py` mediante `py_compile` | ✅ Sin errores |
+| Ejecución de `generador.py` | ✅ Correcta |
+| Simulación de 600 ensambles | ✅ 4,200 piezas |
+| Validación de piezas defectuosas | ✅ 153 NOK |
+| Identificación de defectos por deriva | ✅ 133 |
+| Evaluación del umbral de 210 piezas | ✅ 117 defectos evitables |
+| Identificación del componente prioritario | ✅ BR1 · Brazo 1 |
+| Subida del proyecto a GitHub | ✅ Rama `main` |
+
+### 🔢 Resultados verificados
+
+- **153 piezas defectuosas:** representan el 3.64% de las piezas evaluadas.
+- **133 defectos por deriva:** equivalen al 86.9% de las piezas defectuosas.
+- **117 defectos evitables:** representan el 76.5% de los defectos al aplicar el umbral preventivo de 210 piezas.
+- **BR1 · Brazo 1:** presenta la mayor tasa de defectos, con 6.50% total y 5.83% por deriva.
+
+---
+
+## 🎯 Conclusión
+
+El dashboard permite transformar los datos generados por el simulador en información útil para la toma de decisiones dentro de una línea de producción.
+
+Mediante el análisis por componente y la distribución de defectos según el desgaste acumulado, es posible identificar las estaciones prioritarias y proponer un punto de intervención preventiva.
+
+Los resultados de la simulación muestran que establecer un umbral de cambio de herramienta en 210 piezas permite identificar oportunidades para reducir los defectos asociados al desgaste, contribuyendo a mejorar la calidad y eficiencia del proceso productivo.
+
+---
+
+<p align="center">
+  <strong>🚀 Análisis de datos · Mantenimiento preventivo · Optimización industrial</strong>
+</p>
+
+<p align="center">
+  <em>Proyecto desarrollado con Python, Streamlit y herramientas de análisis de datos.</em>
+</p>
