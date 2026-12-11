@@ -87,5 +87,3 @@ También incorpora una línea vertical punteada que representa el umbral prevent
 
 Se observa que los defectos por deriva aumentan rápidamente a partir de aproximadamente `180–210` piezas y se concentran en el tramo final, antes de alcanzar las `300` piezas.
 
-    └── grafica2.png
-```
